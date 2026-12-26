@@ -1,0 +1,20 @@
+/* Campo's text styles use Barlow Condensed, but its tokens don't load the font. */
+@import "@fontsource/barlow-condensed/400.css";
+@import "@fontsource/barlow-condensed/500.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+
+/* Campo, in this order: tokens, dark theme, base styles, components. */
+@import "@campo-design/tokens/css";
+@import "@campo-design/tokens/css/theme-dark.css";
+@import "@campo-design/css";
+@import "@campo-design/webawesome/theme.css";
+
+/* Layout. Sizes here are the page's own; everything else is a Campo token. */
+.page {
+  display: grid;
+  gap: var(--campo-spacing-gap-flow);
+  max-inline-size: 44rem;
+  margin-inline: auto;
+  padding: var(--campo-spacing-gap-section) var(--campo-spacing-page-gutter);
+}
