@@ -21,7 +21,19 @@
   padding-block: var(--campo-spacing-inset-container);
 }
 
-.site-header nav {
+.site-footer {
+  padding-block: var(--campo-spacing-gap-section);
+  background: var(--campo-color-bg-subtle);
+}
+
+.site-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header nav,
+.site-footer ul {
   display: flex;
   flex-wrap: wrap;
   gap: var(--campo-spacing-gap-flow);
@@ -31,12 +43,31 @@
   font-weight: var(--campo-typography-selected-weight);
 }
 
+/* The home page: a list of case studies, each with its picture beside it. */
 .home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--campo-spacing-gap-section);
   padding-block: var(--campo-spacing-gap-section);
 }
 
-.home > * {
+.home p {
   max-inline-size: var(--campo-layout-width-reading);
+}
+
+.work-row {
+  align-items: center;
+}
+
+.work-row img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.work-text {
+  display: grid;
+  row-gap: var(--campo-spacing-gap-flow);
 }
 
 /* A case study: a heading beside its text, except on a phone. */
@@ -56,6 +87,18 @@
   display: block;
   inline-size: 100%;
   block-size: auto;
+}
+
+/* A picture too tall or too coarse to fill the column, such as one phone. */
+.case .case-image-small {
+  max-inline-size: 20rem;
+}
+
+.case-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 20rem));
+  gap: var(--campo-spacing-gap-flow);
+  align-items: start;
 }
 
 /* Only a row gap: a column gap would move .case-facts off the page's columns. */
@@ -97,9 +140,20 @@
   margin-block-start: var(--campo-spacing-gap-flow);
 }
 
-.case-panel > blockquote {
+.case-panel > blockquote,
+.quote > blockquote {
   padding-inline-start: var(--campo-spacing-inset-container);
   border-inline-start: var(--campo-shape-border-width-indicator) solid var(--campo-color-border-default);
+}
+
+.quote,
+.quote > blockquote {
+  margin: 0;
+}
+
+.quote > blockquote {
+  display: grid;
+  row-gap: var(--campo-spacing-gap-flow);
 }
 
 /* A long list of short items, in as many columns as fit. */
@@ -134,6 +188,11 @@
 
 /* Medium: 8 columns. */
 @media (min-width: 40.0625rem) {
+  .work-text,
+  .work-row img {
+    grid-column: span 4;
+  }
+
   .case-heading {
     grid-column: 1 / span 2;
   }
@@ -157,8 +216,17 @@
 
 /* Wide: 12 columns. */
 @media (min-width: 52.0625rem) {
+  .work-text {
+    grid-column: 1 / span 5;
+  }
+
+  .work-row img {
+    grid-column: 7 / -1;
+  }
+
   .case-title,
-  .case-next > * {
+  .case-next > *,
+  .case-hero .case-image-small {
     grid-column: 2 / -2;
   }
 

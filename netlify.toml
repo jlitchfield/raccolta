@@ -21,3 +21,33 @@
   from = "/pages/resume"
   to = "/resume/"
   status = 301
+
+[[redirects]]
+  from = "/pages/integrate-navigation"
+  to = "/work/integrate-navigation/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/solstice-initiative"
+  to = "/work/solstice-initiative/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/twine-health-site-redesign"
+  to = "/work/twine-health-site-redesign/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/quizzly"
+  to = "/work/quizzly/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/about"
+  to = "/about/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/joshua-litchfield-user-guide"
+  to = "/user-guide/"
+  status = 301
