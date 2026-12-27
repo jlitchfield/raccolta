@@ -94,13 +94,6 @@
   max-inline-size: 20rem;
 }
 
-.case-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 20rem));
-  gap: var(--campo-spacing-gap-flow);
-  align-items: start;
-}
-
 /* Only a row gap: a column gap would move .case-facts off the page's columns. */
 .case-title,
 .case-body {

@@ -27,19 +27,20 @@
   to = "/work/integrate-navigation/"
   status = 301
 
+# These three case studies did not move over, so their old addresses go home.
 [[redirects]]
   from = "/pages/solstice-initiative"
-  to = "/work/solstice-initiative/"
+  to = "/"
   status = 301
 
 [[redirects]]
   from = "/pages/twine-health-site-redesign"
-  to = "/work/twine-health-site-redesign/"
+  to = "/"
   status = 301
 
 [[redirects]]
   from = "/pages/quizzly"
-  to = "/work/quizzly/"
+  to = "/"
   status = 301
 
 [[redirects]]
