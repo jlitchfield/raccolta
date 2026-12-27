@@ -22,9 +22,15 @@ The look comes from the Campo design system, installed from npm, with
 | File | Job |
 | --- | --- |
 | `src/index.njk` | The home page |
+| `src/work/` | One file per case study: `vela.njk` becomes `/work/vela/` |
 | `src/_includes/base.njk` | The HTML around every page |
 | `src/assets/site.css` | Loads the font and Campo, then the page layout |
+| `src/assets/vela/` | That case study's images, as WebP |
 | `src/assets/main.js` | Loads each component the site uses |
+
+Pages sit on Campo's page grid, `campo-page-grid`: 4 columns on a phone, 8 on a
+tablet, 12 when wide. The `case-*` classes in `site.css` place a case study on
+it, so the next one can reuse them.
 
 To use a new component, add its import to `main.js`. `npm run check` fails if
 you forget. It doesn't check templates for wrong icon names or unsupported
