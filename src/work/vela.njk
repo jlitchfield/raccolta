@@ -1,0 +1,130 @@
+---
+layout: base.njk
+title: Vela Patient Panel, a case study by Joshua Litchfield
+description: How a patient panel helps Care Managers manage their caseloads at scale.
+---
+<article class="case">
+  <header class="case-hero">
+    <div class="campo-page-grid">
+      <div class="case-title">
+        <h1>Vela Patient Panel</h1>
+        <p class="campo-text-lead">Enables Care Managers to efficiently manage their caseloads at scale according to need</p>
+      </div>
+      <img src="/assets/vela/hero.webp" width="2400" height="900" alt="The Vela Patient Panel: a table of patients with their chats and questionnaires. A menu is open to choose whose patients to show.">
+    </div>
+  </header>
+
+  <section class="campo-page-grid" aria-labelledby="business-problem">
+    <h2 id="business-problem" class="case-heading campo-text-heading-sm">The Business Problem</h2>
+    <div class="case-body">
+      <p>Typically, a Care Manager and Coach's initial task is to review and triage patient activity for incidents and critical events. Care teams, comprising various healthcare professionals centered around the patient, rely on multiple data points to gain a comprehensive understanding of the patient's health.</p>
+      <p>For instance, Vela Pro displays activity through indicators for new chat messages and alerts for questionnaire submissions. These features are organized in a dedicated space within the app, allowing professionals to focus on their tasks.</p>
+      <p>However, a decentralized structure has made it challenging for professionals to get an overview of care team activity and has hindered their ability to triage care based on need.</p>
+      <p><strong>View-all permissions:</strong> Branch Managers have read-only access to view the Care Teams managed by their Professionals. We also had to consider the functionality governed by this permission.</p>
+      <p><strong>Additional use cases:</strong> While Vela Pro is designed for durably assigned caseloads, we must also accommodate other care models that meet our customers' diverse needs.</p>
+    </div>
+  </section>
+
+  <section class="campo-page-grid" aria-labelledby="overview">
+    <h2 id="overview" class="case-heading campo-text-heading-sm">Overview</h2>
+    <dl class="case-body case-facts">
+      <div><dt>My role</dt><dd>Senior Product Designer</dd></div>
+      <div><dt>Team</dt><dd>1 Product Manager, 6 engineers, subject matter experts</dd></div>
+      <div><dt>Duration</dt><dd>2 quarters</dd></div>
+      <div><dt>Process overview</dt><dd>Product thinking, sketching, primary and secondary research, visual design, prototypes for feature validation, SME feedback sessions</dd></div>
+      <div><dt>Personas</dt><dd>Branch Manager, Care Manager, RN Care Manager, Care Coach, Care Coordinator</dd></div>
+    </dl>
+  </section>
+
+  <section class="campo-page-grid" aria-labelledby="process">
+    <h2 id="process" class="case-heading campo-text-heading-sm">My Process</h2>
+    <div class="case-body">
+      <h3 class="campo-text-title">Outcome statements</h3>
+      <ul>
+        <li>Professionals can manage their caseloads efficiently at scale from a single view.</li>
+        <li>Professionals can view their panel based on personal preferences, workflows, or program goals.</li>
+        <li>Branch Managers need to view a Professional's panel for caseload balancing, assessing coverage needs, and reviewing care team activity.</li>
+      </ul>
+      <h3 class="campo-text-title">Technical constraints</h3>
+      <ul>
+        <li><strong>Performance requirements:</strong> data might come from Vela Pro, a system of record, or other services. We need to ensure the Panel will be performant. Working closely with Engineering around this topic was essential.</li>
+        <li><strong>Data failures:</strong> we want to ensure that if one service fails, it doesn't kill the entire Panel service. If a failure does occur, how can we allow the Pro to recover from that?</li>
+        <li><strong>No machine learning or AI:</strong> Vela doesn't use ML or AI, nor did we have folks with those skills. Also, using these technologies for several, often experimental, use cases might be too costly.</li>
+      </ul>
+      <h3 class="campo-text-title">Development statements</h3>
+      <ul>
+        <li><strong>List view:</strong> Pros need a new list view with columns for activity and other care room information.</li>
+        <li><strong>Filtering:</strong> Pros need to filter their care team to see activity and other data.</li>
+        <li><strong>Sorting:</strong> Pros need to prioritize sorting to get to what matters most to them. For example, I want to sort by my primary care teams, then secondary.</li>
+        <li><strong>Data:</strong> as more data becomes available in the Panel, Pros must hide those irrelevant data, not germane to my workflow or program objectives.</li>
+        <li><strong>Efficient navigation:</strong> Pros need to efficiently go in and out of care rooms, which the current experience could do better. Red routes and modality will allow Pro to complete tasks with speed and efficiency.</li>
+      </ul>
+      <h3 class="campo-text-title">Secondary research</h3>
+      <ul>
+        <li>I needed access to users, but I didn't have it. However, user feedback from the Product and Technical Support teams informed the problem statement and user needs.</li>
+        <li>Next, I conducted secondary research to evaluate best practices for filtering, sorting, data density, and complex tables while considering our users' skill levels.</li>
+      </ul>
+      <h3 class="campo-text-title">Design principles</h3>
+      <ul>
+        <li><strong>Performance:</strong> if the panel is performant, it will retain its utility.</li>
+        <li><strong>Efficiency:</strong> easy access to data, red routes, and modality significantly decreases interaction costs, allowing the Professional to spend less time in the application and more time with care teams.</li>
+        <li><strong>Extensibility:</strong> filtering and sorting must be extensible enough to allow different data types we have yet to think of to support future use cases.</li>
+        <li><strong>Straightforward filtering and sorting:</strong> considering our users' technical proficiency, users need to be able to quickly determine how the panel is filtered and sorted with a low cognitive load.</li>
+        <li><strong>Just enough information:</strong> prior knowledge and my data density research helped validate our assumptions about data overload.</li>
+        <li><strong>Information hierarchy:</strong> for those pertinent data, Pros want to move panel columns to show the most critical information first.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="campo-page-grid" aria-labelledby="iterations">
+    <h2 id="iterations" class="case-heading campo-text-heading-sm">Iterations</h2>
+    <div class="case-body">
+      <h3 class="campo-text-heading-sm">Iteration one</h3>
+      <p>The first iteration of the panel utilized existing components to give the panel a consistent experience—for example, the use of cards as rows and applied filters.</p>
+      <img src="/assets/vela/iteration-one.webp" width="1600" height="900" loading="lazy" alt="Iteration one: each patient is a card with their alerts and messages. A Filter button and a sort menu sit above the list.">
+      <h4 class="campo-text-title">Quick filters exploration</h4>
+      <p>I played around with quick filters with a single click instead of a dropdown menu with higher interaction costs.</p>
+      <img src="/assets/vela/quick-filters.webp" width="1600" height="900" loading="lazy" alt="The panel with two quick filters above the list, Alerts and Messages, and a sort menu. Alerts is on.">
+      <h4 class="campo-text-title">Exploring filters and long lists</h4>
+      <p>Filters with short lists are displayed in dropdown menus in Vela Pro. Given many filters have long lists, I experimented with the right drawer.</p>
+      <img src="/assets/vela/filter-drawer.webp" width="1600" height="900" loading="lazy" alt="The panel with a filter drawer open on the right: switches for Assigned to me, New alerts and Unread messages, then a list of professionals to choose from.">
+      <h3 class="campo-text-heading-sm">Iteration two</h3>
+      <p>Sometimes, I build out the experience when working on a project, considering the long-term vision. It helps with story mapping and planning. During the second iteration, I began considering the requirements and design principles the team and I agreed on. The utility menu here accounts for views, filter and sort, and other menu items.</p>
+      <img src="/assets/vela/view-options.webp" width="1600" height="900" loading="lazy" alt="The panel as a table, with View options open: a switch and a drag handle for each column.">
+      <h4 class="campo-text-title">Rule builder filters</h4>
+      <p>My desk research informed me that sentence-style wording, instead of parametric-style, makes it easier for Professionals to comprehend, even if longer.</p>
+      <img src="/assets/vela/rule-builder.webp" width="1600" height="900" loading="lazy" alt="The filter menu, which reads as a sentence: For my caseload show patients with open alerts or unread messages.">
+      <h4 class="campo-text-title">Advanced sorting</h4>
+      <p>In the previous implementation, we allowed the Professional to choose a primary sort and then make some assumptions about the secondary sort. In the future, the Pro will determine the order of her care teams.</p>
+      <img src="/assets/vela/sorting.webp" width="1600" height="900" loading="lazy" alt="The sort menu with two rules: sort by open alerts from high to low, then by care team last name from A to Z.">
+      <h4 class="campo-text-title">View Options</h4>
+      <p>Data overload would eventually be a genuine concern. Also, some data would be necessary for some Professionals rather than others. They need a way to hide and order panel columns.</p>
+      <img src="/assets/vela/view-options.webp" width="1600" height="900" loading="lazy" alt="The panel as a table, with View options open: a switch and a drag handle for each column.">
+      <h4 class="campo-text-title">Expanded columns</h4>
+      <p>Performance is always a consideration, so I worked closely with my Engineering colleagues. Using the principle of progressive disclosure, we can show just enough data about the care team. With another call, the Professional can access care team data without leaving the panel.</p>
+      <img src="/assets/vela/expanded-columns.webp" width="1600" height="900" loading="lazy" alt="A care team’s row expanded in the panel, to show its three questionnaires with their status and who responded.">
+      <h4 class="campo-text-title">Panel views</h4>
+      <p>Having complex filtering and sorting and the ability to configure fields a Professional cares about is a game-changer. Still, it can be taxing to configure them regularly, even if the application has a memory. Being able to save the settings into a view will be crucial. Of course, the professional needs to be able to rename, duplicate, or delete views.</p>
+      <img src="/assets/vela/panel-views.webp" width="1600" height="900" loading="lazy" alt="The views menu open, with My Patients selected above the panels of four colleagues.">
+    </div>
+  </section>
+
+  <section class="campo-page-grid" aria-labelledby="impact">
+    <h2 id="impact" class="case-heading campo-text-heading-sm">Impact</h2>
+    <div class="case-body">
+      <p>Before adding the primary filter, Professionals found it hard to determine the care teams' accurate caseload. The filter rule builder has enabled professionals to create personalized experiences tailored to their individual workflows, enhancing their efficiency and allowing them to spend more time with patients.</p>
+    </div>
+  </section>
+
+  <section class="campo-page-grid" aria-labelledby="lessons-learned">
+    <h2 id="lessons-learned" class="case-heading campo-text-heading-sm">Lessons Learned</h2>
+    <div class="case-body">
+      <p>Since the updated panel filters were released, we worked with the Clinical and Client Services teams to identify and implement necessary updates and improvements. We added new filters, and the system has shown its flexibility by enabling the seamless integration of these additional filters.</p>
+      <ul>
+        <li>We consulted with the teams to learn what Branch Managers and Care Coaches need.</li>
+        <li>We tested usability with Care Coaches to identify pain points and test our assumptions.</li>
+        <li>We integrated subject matter experts throughout the process to improve outcomes.</li>
+      </ul>
+    </div>
+  </section>
+</article>

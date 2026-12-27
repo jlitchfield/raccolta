@@ -10,11 +10,111 @@
 @import "@campo-design/css";
 @import "@campo-design/webawesome/theme.css";
 
-/* Layout. Sizes here are the page's own; everything else is a Campo token. */
-.page {
+/* Layout. campo-page-grid, from @campo-design/css, sets the columns, the gap
+   between them and the page's edge: 4 columns on a phone, 8 above 40rem, 12
+   above 52rem. The rules below only say which columns each part takes. */
+.campo-page-grid {
+  row-gap: var(--campo-spacing-gap-flow);
+}
+
+.site-header {
+  padding-block: var(--campo-spacing-inset-container);
+}
+
+.home {
+  padding-block: var(--campo-spacing-gap-section);
+}
+
+.home > * {
+  max-inline-size: var(--campo-layout-width-reading);
+}
+
+/* A case study: a heading beside its text, except on a phone. */
+.case {
   display: grid;
-  gap: var(--campo-spacing-gap-flow);
-  max-inline-size: 44rem;
-  margin-inline: auto;
-  padding: var(--campo-spacing-gap-section) var(--campo-spacing-page-gutter);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--campo-spacing-gap-section);
+  padding-block-end: var(--campo-spacing-gap-section);
+}
+
+.case-hero {
+  padding-block-start: var(--campo-spacing-gap-section);
+  background: var(--campo-color-bg-subtle);
+}
+
+.case img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+/* Only a row gap: a column gap would move .case-facts off the page's columns. */
+.case-title,
+.case-body {
+  display: grid;
+  row-gap: var(--campo-spacing-gap-flow);
+  align-content: start;
+}
+
+/* Text stops at the reading width. Images use every column they're given. */
+.case-title > *,
+.case-body > :not(img, div) {
+  max-inline-size: var(--campo-layout-width-reading);
+}
+
+/* A new topic after an image needs more room than the next line of one. */
+.case-body > img + * {
+  margin-block-start: var(--campo-spacing-gap-flow);
+}
+
+.case-facts > div {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+}
+
+.case-facts > div > * {
+  grid-column: 1 / -1;
+}
+
+.case-facts dt {
+  font-weight: var(--campo-typography-label-weight);
+}
+
+/* Medium: 8 columns. */
+@media (min-width: 40.0625rem) {
+  .case-heading {
+    grid-column: 1 / span 2;
+  }
+
+  .case-body {
+    grid-column: 3 / -1;
+  }
+
+  .case-facts {
+    grid-template-columns: subgrid;
+  }
+
+  .case-facts dt {
+    grid-column: 1 / span 2;
+  }
+
+  .case-facts dd {
+    grid-column: 3 / -1;
+  }
+}
+
+/* Wide: 12 columns. */
+@media (min-width: 52.0625rem) {
+  .case-title {
+    grid-column: 2 / -2;
+  }
+
+  .case-heading {
+    grid-column: 2 / span 3;
+  }
+
+  .case-body {
+    grid-column: 5 / -1;
+  }
 }
