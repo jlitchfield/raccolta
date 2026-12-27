@@ -21,12 +21,53 @@
   padding-block: var(--campo-spacing-inset-container);
 }
 
+.site-footer {
+  padding-block: var(--campo-spacing-gap-section);
+  background: var(--campo-color-bg-subtle);
+}
+
+.site-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header nav,
+.site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--campo-spacing-gap-flow);
+}
+
+.site-header [aria-current] {
+  font-weight: var(--campo-typography-selected-weight);
+}
+
+/* The home page: a list of case studies, each with its picture beside it. */
 .home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--campo-spacing-gap-section);
   padding-block: var(--campo-spacing-gap-section);
 }
 
-.home > * {
+.home p {
   max-inline-size: var(--campo-layout-width-reading);
+}
+
+.work-row {
+  align-items: center;
+}
+
+.work-row img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.work-text {
+  display: grid;
+  row-gap: var(--campo-spacing-gap-flow);
 }
 
 /* A case study: a heading beside its text, except on a phone. */
@@ -48,6 +89,11 @@
   block-size: auto;
 }
 
+/* A picture too tall or too coarse to fill the column, such as one phone. */
+.case .case-image-small {
+  max-inline-size: 20rem;
+}
+
 /* Only a row gap: a column gap would move .case-facts off the page's columns. */
 .case-title,
 .case-body {
@@ -56,15 +102,67 @@
   align-content: start;
 }
 
+/* With no picture under it, the title needs its own space below. */
+.case-title:last-child {
+  padding-block-end: var(--campo-spacing-gap-section);
+}
+
 /* Text stops at the reading width. Images use every column they're given. */
 .case-title > *,
 .case-body > :not(img, div) {
   max-inline-size: var(--campo-layout-width-reading);
 }
 
-/* A new topic after an image needs more room than the next line of one. */
+/* A set of points inside a section, such as a list of principles. */
+.case-panel {
+  display: grid;
+  row-gap: var(--campo-spacing-gap-flow);
+  padding: var(--campo-spacing-inset-container);
+  background: var(--campo-color-bg-subtle);
+}
+
+.case-panel > * {
+  max-inline-size: var(--campo-layout-width-reading);
+}
+
+/* A new topic, or whatever follows an image, needs more room than the next
+   line of the same one. */
+.case-panel > h4:not(:first-child),
+.case-body > h3:not(:first-child),
 .case-body > img + * {
   margin-block-start: var(--campo-spacing-gap-flow);
+}
+
+.case-panel > blockquote,
+.quote > blockquote {
+  padding-inline-start: var(--campo-spacing-inset-container);
+  border-inline-start: var(--campo-shape-border-width-indicator) solid var(--campo-color-border-default);
+}
+
+.quote,
+.quote > blockquote {
+  margin: 0;
+}
+
+.quote > blockquote {
+  display: grid;
+  row-gap: var(--campo-spacing-gap-flow);
+}
+
+/* A long list of short items, in as many columns as fit. */
+.case-columns {
+  columns: 14rem;
+}
+
+.case-body > iframe {
+  inline-size: 100%;
+  max-inline-size: none;
+  aspect-ratio: 16 / 9;
+  border: var(--campo-shape-border-width-default) solid var(--campo-color-border-default);
+}
+
+.case-next {
+  padding-block-end: var(--campo-spacing-gap-section);
 }
 
 .case-facts > div {
@@ -83,6 +181,11 @@
 
 /* Medium: 8 columns. */
 @media (min-width: 40.0625rem) {
+  .work-text,
+  .work-row img {
+    grid-column: span 4;
+  }
+
   .case-heading {
     grid-column: 1 / span 2;
   }
@@ -106,7 +209,17 @@
 
 /* Wide: 12 columns. */
 @media (min-width: 52.0625rem) {
-  .case-title {
+  .work-text {
+    grid-column: 1 / span 5;
+  }
+
+  .work-row img {
+    grid-column: 7 / -1;
+  }
+
+  .case-title,
+  .case-next > *,
+  .case-hero .case-image-small {
     grid-column: 2 / -2;
   }
 

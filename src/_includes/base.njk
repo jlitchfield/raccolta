@@ -9,13 +9,24 @@
     <script type="module" src="/assets/main.js"></script>
   </head>
   <body>
-    {%- if page.url != "/" %}
     <header class="site-header campo-page-grid">
-      <p><a href="/">Raccolta</a></p>
+      <nav aria-label="Site">
+        <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Raccolta</a>
+        <a href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
+        <a href="/resume/"{% if page.url == "/resume/" %} aria-current="page"{% endif %}>Resume</a>
+      </nav>
     </header>
-    {%- endif %}
     <main>
       {{ content | safe }}
     </main>
+    <footer class="site-footer campo-page-grid">
+      <ul>
+        <li><a href="mailto:joshualitchfield@me.com">Email Joshua</a></li>
+        <li><a href="https://www.linkedin.com/in/joshualitchfield">LinkedIn</a></li>
+        <li><a href="https://dribbble.com/josh_litchfield">Dribbble</a></li>
+        <li><a href="https://medium.com/@joshua_litchfield">Medium</a></li>
+      </ul>
+      <p class="campo-text-caption">© Joshua Litchfield. All rights reserved.</p>
+    </footer>
   </body>
 </html>

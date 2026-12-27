@@ -1,0 +1,7 @@
+---
+layout: base.njk
+---
+{{ content | safe }}
+<nav class="case-next campo-page-grid" aria-label="More work">
+  <p>Next case study: <a href="{{ next.url }}">{{ next.title }}</a></p>
+</nav>
