@@ -48,7 +48,8 @@
   to = "/about/"
   status = 301
 
+# The user guide did not move over. The about page is the closest match.
 [[redirects]]
   from = "/pages/joshua-litchfield-user-guide"
-  to = "/user-guide/"
+  to = "/about/"
   status = 301
