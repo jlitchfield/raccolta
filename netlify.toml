@@ -1,0 +1,23 @@
+# Netlify builds every pull request into a preview with its own address, and
+# builds main as the site. It takes the Node version from .nvmrc.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# The old portfolio's addresses, so links to it keep working once this site
+# takes over the domain. Add one here when a case study moves over. Netlify
+# treats /pages/vela and /pages/vela.html as the same address.
+[[redirects]]
+  from = "/pages/vela"
+  to = "/work/vela/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/integrate-design-system"
+  to = "/work/integrate-design-system/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/resume"
+  to = "/resume/"
+  status = 301

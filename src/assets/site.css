@@ -21,6 +21,16 @@
   padding-block: var(--campo-spacing-inset-container);
 }
 
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--campo-spacing-gap-flow);
+}
+
+.site-header [aria-current] {
+  font-weight: var(--campo-typography-selected-weight);
+}
+
 .home {
   padding-block: var(--campo-spacing-gap-section);
 }
@@ -56,15 +66,56 @@
   align-content: start;
 }
 
+/* With no picture under it, the title needs its own space below. */
+.case-title:last-child {
+  padding-block-end: var(--campo-spacing-gap-section);
+}
+
 /* Text stops at the reading width. Images use every column they're given. */
 .case-title > *,
 .case-body > :not(img, div) {
   max-inline-size: var(--campo-layout-width-reading);
 }
 
-/* A new topic after an image needs more room than the next line of one. */
+/* A set of points inside a section, such as a list of principles. */
+.case-panel {
+  display: grid;
+  row-gap: var(--campo-spacing-gap-flow);
+  padding: var(--campo-spacing-inset-container);
+  background: var(--campo-color-bg-subtle);
+}
+
+.case-panel > * {
+  max-inline-size: var(--campo-layout-width-reading);
+}
+
+/* A new topic, or whatever follows an image, needs more room than the next
+   line of the same one. */
+.case-panel > h4:not(:first-child),
+.case-body > h3:not(:first-child),
 .case-body > img + * {
   margin-block-start: var(--campo-spacing-gap-flow);
+}
+
+.case-panel > blockquote {
+  padding-inline-start: var(--campo-spacing-inset-container);
+  border-inline-start: var(--campo-shape-border-width-indicator) solid var(--campo-color-border-default);
+}
+
+/* A long list of short items, in as many columns as fit. */
+.case-columns {
+  columns: 14rem;
+}
+
+.case-body > iframe {
+  inline-size: 100%;
+  max-inline-size: none;
+  aspect-ratio: 16 / 9;
+  border: var(--campo-shape-border-width-default) solid var(--campo-color-border-default);
+}
+
+.case-next {
+  padding-block-end: var(--campo-spacing-gap-section);
 }
 
 .case-facts > div {
@@ -106,7 +157,8 @@
 
 /* Wide: 12 columns. */
 @media (min-width: 52.0625rem) {
-  .case-title {
+  .case-title,
+  .case-next > * {
     grid-column: 2 / -2;
   }
 

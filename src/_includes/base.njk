@@ -9,11 +9,12 @@
     <script type="module" src="/assets/main.js"></script>
   </head>
   <body>
-    {%- if page.url != "/" %}
     <header class="site-header campo-page-grid">
-      <p><a href="/">Raccolta</a></p>
+      <nav aria-label="Site">
+        <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Raccolta</a>
+        <a href="/resume/"{% if page.url == "/resume/" %} aria-current="page"{% endif %}>Resume</a>
+      </nav>
     </header>
-    {%- endif %}
     <main>
       {{ content | safe }}
     </main>

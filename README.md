@@ -25,7 +25,10 @@ The look comes from the Campo design system, installed from npm, with
 | `src/work/` | One file per case study: `vela.njk` becomes `/work/vela/` |
 | `src/_includes/base.njk` | The HTML around every page |
 | `src/assets/site.css` | Loads the font and Campo, then the page layout |
-| `src/assets/vela/` | That case study's images, as WebP |
+| `src/resume.njk` | The resume |
+| `src/_includes/case.njk` | Adds the link to the next case study under each one |
+| `src/assets/vela/` | A case study's images, as WebP. Each one has its own folder |
+| `netlify.toml` | How Netlify builds the site, and the redirects from the old portfolio's addresses |
 | `src/assets/main.js` | Loads each component the site uses |
 
 Pages sit on Campo's page grid, `campo-page-grid`: 4 columns on a phone, 8 on a
