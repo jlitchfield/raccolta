@@ -23,7 +23,7 @@
 
 .site-footer {
   padding-block: var(--campo-spacing-gap-section);
-  background: var(--campo-color-bg-subtle);
+  background: var(--campo-color-bg-surface-subtle);
 }
 
 .site-footer ul {
@@ -80,7 +80,7 @@
 
 .case-hero {
   padding-block-start: var(--campo-spacing-gap-section);
-  background: var(--campo-color-bg-subtle);
+  background: var(--campo-color-bg-surface-subtle);
 }
 
 .case img {
@@ -118,7 +118,7 @@
   display: grid;
   row-gap: var(--campo-spacing-gap-flow);
   padding: var(--campo-spacing-inset-container);
-  background: var(--campo-color-bg-subtle);
+  background: var(--campo-color-bg-surface-subtle);
 }
 
 .case-panel > * {
