@@ -1,7 +1,9 @@
 # Netlify builds every pull request into a preview with its own address, and
 # builds main as the site. It takes the Node version from .nvmrc.
+# Campo's checks run first. If one fails, nothing is deployed and the site
+# stays as it was.
 [build]
-  command = "npm run build"
+  command = "npm run check && npm run build"
   publish = "dist"
 
 # The old portfolio's addresses, so links to it keep working once this site
