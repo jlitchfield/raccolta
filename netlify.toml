@@ -7,10 +7,16 @@
   publish = "dist"
 
 # The old portfolio's addresses, so links to it keep working once this site
-# takes over the domain. Add one here when a case study moves over. Netlify
-# treats /pages/vela and /pages/vela.html as the same address.
+# takes over the domain. Add two here when a case study moves over: the old site
+# answers at /pages/vela and /pages/vela.html, and a rule for the first doesn't
+# reliably catch the second. The first also catches /pages/vela/.
 [[redirects]]
   from = "/pages/vela"
+  to = "/work/vela/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/vela.html"
   to = "/work/vela/"
   status = 301
 
@@ -20,12 +26,27 @@
   status = 301
 
 [[redirects]]
+  from = "/pages/integrate-design-system.html"
+  to = "/work/integrate-design-system/"
+  status = 301
+
+[[redirects]]
   from = "/pages/resume"
   to = "/resume/"
   status = 301
 
 [[redirects]]
+  from = "/pages/resume.html"
+  to = "/resume/"
+  status = 301
+
+[[redirects]]
   from = "/pages/integrate-navigation"
+  to = "/work/integrate-navigation/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/integrate-navigation.html"
   to = "/work/integrate-navigation/"
   status = 301
 
@@ -36,7 +57,17 @@
   status = 301
 
 [[redirects]]
+  from = "/pages/solstice-initiative.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
   from = "/pages/twine-health-site-redesign"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/twine-health-site-redesign.html"
   to = "/"
   status = 301
 
@@ -46,12 +77,27 @@
   status = 301
 
 [[redirects]]
+  from = "/pages/quizzly.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
   from = "/pages/about"
+  to = "/about/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/about.html"
   to = "/about/"
   status = 301
 
 # The user guide did not move over. The about page is the closest match.
 [[redirects]]
   from = "/pages/joshua-litchfield-user-guide"
+  to = "/about/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/joshua-litchfield-user-guide.html"
   to = "/about/"
   status = 301
