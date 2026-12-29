@@ -9,7 +9,7 @@ You need Node 22.12 or later.
 npm install
 npm run dev     # a local site that reloads as you edit
 npm run build   # the finished site, in dist/
-npm run check   # Campo's lint rules, then its setup check
+npm run check   # Campo's lint rules, then its setup and page checks
 ```
 
 ## How it fits together
@@ -36,5 +36,9 @@ tablet, 12 when wide. The `case-*` classes in `site.css` place a case study on
 it, so the next one can reuse them.
 
 To use a new component, add its import to `main.js`. `npm run check` fails if
-you forget. It doesn't check templates for wrong icon names or unsupported
-button styles, so look at the page too.
+you forget. It also reads the templates, and fails on a wrong icon name, an
+unsupported button style, a raw color or two links with one name that go to
+different places.
+
+Upgrade every `@campo-design` package together. A mix of old and new versions
+can fail to install, or lose its backgrounds with no error.
