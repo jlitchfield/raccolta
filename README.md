@@ -28,7 +28,7 @@ The look comes from the Campo design system, installed from npm, with
 | `src/about.njk`, `src/resume.njk` | The about page and the resume |
 | `src/_includes/case.njk` | Adds the link to the next case study under each one |
 | `src/assets/vela/` | A case study's images, as WebP. Each one has its own folder |
-| `netlify.toml` | How Netlify builds the site, and the redirects from the old portfolio's addresses |
+| `netlify.toml` | How Netlify checks and builds the site, and the redirects from the old portfolio's addresses |
 | `src/assets/main.js` | Loads each component the site uses |
 
 Pages sit on Campo's page grid, `campo-page-grid`: 4 columns on a phone, 8 on a
@@ -39,6 +39,9 @@ To use a new component, add its import to `main.js`. `npm run check` fails if
 you forget. It also reads the templates, and fails on a wrong icon name, an
 unsupported button style, a raw color or two links with one name that go to
 different places.
+
+Netlify runs the same check before every build, so a page that fails it isn't
+deployed.
 
 Upgrade every `@campo-design` package together. A mix of old and new versions
 can fail to install, or lose its backgrounds with no error.
