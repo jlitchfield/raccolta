@@ -113,16 +113,11 @@
   max-inline-size: var(--campo-layout-width-reading);
 }
 
-/* A set of points inside a section, such as a list of principles. */
+/* A set of points inside a card, such as a list of principles. The card draws
+   the surface; this only spaces what's in it. */
 .case-panel {
   display: grid;
   row-gap: var(--campo-spacing-gap-flow);
-  padding: var(--campo-spacing-inset-container);
-  background: var(--campo-color-bg-surface-subtle);
-}
-
-.case-panel > * {
-  max-inline-size: var(--campo-layout-width-reading);
 }
 
 /* A new topic, or whatever follows an image, needs more room than the next
