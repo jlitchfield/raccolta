@@ -1,8 +1,8 @@
-/* Campo's text styles use Barlow Condensed, but its tokens don't load the font. */
-@import "@fontsource/barlow-condensed/400.css";
-@import "@fontsource/barlow-condensed/500.css";
-@import "@fontsource/barlow-condensed/600.css";
-@import "@fontsource/barlow-condensed/700.css";
+/* Campo's text styles use Figtree, but its tokens don't load the font. */
+@import "@fontsource/figtree/400.css";
+@import "@fontsource/figtree/500.css";
+@import "@fontsource/figtree/600.css";
+@import "@fontsource/figtree/700.css";
 
 /* Campo, in this order: tokens, dark theme, base styles, components. */
 @import "@campo-design/tokens/css";
